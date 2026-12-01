@@ -64,5 +64,8 @@ namespace HalconCombineCsharp
 
         [DisplayName("判定结果")]
         public string IsNG { get; set; }
+
+        public double Phi { get; set; }
     }
+
 }

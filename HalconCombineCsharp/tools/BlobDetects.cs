@@ -57,6 +57,7 @@ namespace HalconCombineCsharp.tools
 
                 //计算面积、中心点、圆度
                 HOperatorSet.AreaCenter(singleRegion, out HTuple area, out HTuple row, out HTuple col);
+                HOperatorSet.EllipticAxis(singleRegion, out _, out _, out HTuple phi);
                 HOperatorSet.Roundness(singleRegion, out HTuple distance, out HTuple sigma, out HTuple roundness, out HTuple distMean);
                 //计算矩形度
                 HOperatorSet.Rectangularity(singleRegion, out HTuple rectangularity);
@@ -78,6 +79,7 @@ namespace HalconCombineCsharp.tools
                     Row = row,
                     Col = col,
                     Area = area,
+                    Phi = phi,
                     Roundness = roundness,
                     RectFactor = rectangularity,
                     HoleCount = holeCount,

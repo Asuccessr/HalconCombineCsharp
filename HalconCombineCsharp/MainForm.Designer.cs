@@ -168,12 +168,13 @@
             // 
             executMsm.BackColor = Color.MediumTurquoise;
             executMsm.ForeColor = SystemColors.ActiveCaptionText;
-            executMsm.Location = new Point(20, 79);
+            executMsm.Location = new Point(20, 75);
             executMsm.Name = "executMsm";
             executMsm.Size = new Size(132, 40);
             executMsm.TabIndex = 2;
             executMsm.Text = "执行测量";
             executMsm.UseVisualStyleBackColor = false;
+            executMsm.Click += executMsm_Click;
             // 
             // drawCalliper
             // 
@@ -184,6 +185,7 @@
             drawCalliper.TabIndex = 1;
             drawCalliper.Text = "绘制卡尺ROI";
             drawCalliper.UseVisualStyleBackColor = true;
+            drawCalliper.Click += drawCalliper_Click;
             // 
             // executMatch
             // 
@@ -195,7 +197,7 @@
             executMatch.TabIndex = 0;
             executMatch.Text = "执行匹配";
             executMatch.UseVisualStyleBackColor = false;
-            executMatch.Click += button2_Click;
+            executMatch.Click += executMatch_Click;
             // 
             // BlobAnalyse
             // 
@@ -223,6 +225,7 @@
             loadTemplate.TabIndex = 15;
             loadTemplate.Text = "加载模板";
             loadTemplate.UseVisualStyleBackColor = false;
+            loadTemplate.Click += loadTemplate_Click;
             // 
             // TrainTemplate
             // 
@@ -235,6 +238,7 @@
             TrainTemplate.TabIndex = 14;
             TrainTemplate.Text = "训练模板";
             TrainTemplate.UseVisualStyleBackColor = false;
+            TrainTemplate.Click += TrainTemplate_Click;
             // 
             // SelectArithmetic
             // 
@@ -470,9 +474,9 @@
             // logInformation
             // 
             logInformation.Controls.Add(txtLog);
-            logInformation.Location = new Point(4, 30);
+            logInformation.Location = new Point(4, 26);
             logInformation.Name = "logInformation";
-            logInformation.Size = new Size(303, 534);
+            logInformation.Size = new Size(303, 538);
             logInformation.TabIndex = 2;
             logInformation.Text = "日志信息";
             logInformation.UseVisualStyleBackColor = true;
@@ -484,7 +488,7 @@
             txtLog.Multiline = true;
             txtLog.Name = "txtLog";
             txtLog.ReadOnly = true;
-            txtLog.Size = new Size(303, 534);
+            txtLog.Size = new Size(303, 538);
             txtLog.TabIndex = 0;
             // 
             // PG
