@@ -1,0 +1,16 @@
+{
+  "RecipeName": "零件计数_工位2",
+  "Version": "1.0",
+  "StationDesc": "灰度+二值+形态学+Blob 计数",
+  "Camera": { "Sn": "", "Exposure": 5000, "Gain": 12, "TriggerMode": "hard" },
+  "Calib": { "File": "", "Type": "9point" },
+  "Steps": [
+    { "NodeId": "Gray", "Order": 1, "Enabled": true, "Param": {} },
+    { "NodeId": "Binarize", "Order": 2, "Enabled": true, "Param": { "MinGray": 0, "MaxGray": 128 } },
+    { "NodeId": "Connection", "Order": 3, "Enabled": true, "Param": {} },
+    { "NodeId": "SelectShape", "Order": 4, "Enabled": true, "Param": { "FeatureName": "area", "Operation": "and", "Min": 50, "Max": 9999999 } },
+    { "NodeId": "Morph", "Order": 5, "Enabled": true, "Param": { "RadiusValue": 10.5 } },
+    { "NodeId": "BlobAnalyze", "Order": 6, "Enabled": true, "Param": { "AreaMin": 50, "AreaMax": 999999, "RoundnessMin": 0, "RectMin": 0, "HoleMaxCount": 99, "MorphType": "None", "MorphKernel": 3 } }
+  ],
+  "Output": { "Protocol": "NONE", "PlcOk": "", "PlcNg": "" }
+}

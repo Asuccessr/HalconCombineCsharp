@@ -14,4 +14,9 @@
     </Reference>
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- 配方文件随程序复制到输出目录，保证首次运行即可切换 -->
+    <None Update="recipes\**\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

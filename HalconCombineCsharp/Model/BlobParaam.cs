@@ -34,6 +34,18 @@ namespace HalconCombineCsharp
         [Category("形态学预处理")]
         [Description("圆形结构元半径，必须是奇数")]
         public int MorphKernel { get; set; } = 3;
+
+        [Category("数量判定")]
+        [Description("期望数量下限（配合上限使用）")]
+        public int ExpectedMin { get; set; } = 0;
+
+        [Category("数量判定")]
+        [Description("期望数量上限；<0 表示不判定数量")]
+        public int ExpectedMax { get; set; } = -1;
+
+        [Category("数量判定")]
+        [Description("允许的 NG blob 数；<0 表示不判定")]
+        public int AllowedNg { get; set; } = -1;
     }
 
     /// <summary>

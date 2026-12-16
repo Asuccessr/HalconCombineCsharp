@@ -1,0 +1,11 @@
+{
+  "RecipeName": "默认_灰度演示",
+  "Version": "1.0",
+  "StationDesc": "仅灰度，用于验证框架跑通",
+  "Camera": { "Sn": "", "Exposure": 5000, "Gain": 12, "TriggerMode": "hard" },
+  "Calib": { "File": "", "Type": "9point" },
+  "Steps": [
+    { "NodeId": "Gray", "Order": 1, "Enabled": true, "Param": {} }
+  ],
+  "Output": { "Protocol": "NONE", "PlcOk": "", "PlcNg": "" }
+}

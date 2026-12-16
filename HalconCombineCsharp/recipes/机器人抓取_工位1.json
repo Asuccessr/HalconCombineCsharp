@@ -1,0 +1,14 @@
+{
+  "RecipeName": "机器人抓取_工位1",
+  "Version": "1.0",
+  "StationDesc": "灰度+模板匹配+坐标转换（需先训练模型 model/part1.shm）",
+  "Camera": { "Sn": "", "Exposure": 5000, "Gain": 12, "TriggerMode": "hard" },
+  "Calib": { "File": "calib/station1_9point.cal", "Type": "9point" },
+  "Steps": [
+    { "NodeId": "Gray", "Order": 1, "Enabled": true, "Param": {} },
+    { "NodeId": "ShapeMatch", "Order": 2, "Enabled": true, "Param": { "ModelPath": "model/part1.shm", "MinScore": 0.75, "NumMatches": 1, "AngleStart": -0.52, "AngleExtent": 1.04 } },
+    { "NodeId": "CalibTransform", "Order": 3, "Enabled": true, "Param": {} },
+    { "NodeId": "Output", "Order": 4, "Enabled": true, "Param": {} }
+  ],
+  "Output": { "Protocol": "KUKA_TCP", "PlcOk": "DB1.DBX10.0", "PlcNg": "DB1.DBX10.1" }
+}
