@@ -34,6 +34,12 @@ namespace HalconCombineCsharp.UI.Controls
                 case BlobParam b: BuildBlob(host, b, onChanged); break;
                 case ShapeMatchParam s: BuildShapeMatch(host, s, onChanged); break;
                 case MeasureParam m: BuildMeasure(host, m, onChanged); break;
+                case ConnectionParam c: BuildConnection(host, c, onChanged); break;
+                case ReduceDomainParam rd: BuildReduceDomain(host, rd, onChanged); break;
+                case DerivateGaussParam dg: BuildDerivateGauss(host, dg, onChanged); break;
+                case FillUpParam fu: BuildFillUp(host, fu, onChanged); break;
+                case DifferenceParam df: BuildDifference(host, df, onChanged); break;
+                case RegionCountJudgeParam rj: BuildRegionCountJudge(host, rj, onChanged); break;
                 default: BuildReflection(host, p, onChanged); break;
             }
             if (host.Controls.Count == 0) host.Controls.Add(Msg("该节点无可编辑参数"));
@@ -112,13 +118,16 @@ namespace HalconCombineCsharp.UI.Controls
             rMin.Controls.Add(tbMin); rMin.Controls.Add(nudMin);
             rMax.Controls.Add(tbMax); rMax.Controls.Add(nudMax);
             host.Controls.Add(rMin); host.Controls.Add(rMax);
+
+            AddTextRow(host, "输入图像 key", t.InputImage, v => { t.InputImage = v; onChanged?.Invoke(); });
+            AddTextRow(host, "输出区域 key", t.OutputRegion, v => { t.OutputRegion = v; onChanged?.Invoke(); });
         }
 
         // ---------------- 特征筛选 Feature ----------------
         private static void BuildFeature(FlowLayoutPanel host, Feature f, Action onChanged)
         {
             var rName = Row("特征名");
-            var cbName = Cmb(new[] { "area", "row", "column", "row1", "column1" }, f.FeatureName);
+            var cbName = Cmb(new[] { "area", "circularity", "roundness", "rectangularity", "row", "column", "row1", "column1" }, f.FeatureName);
             cbName.SelectedIndexChanged += (s, e) => { f.FeatureName = cbName.SelectedItem.ToString(); onChanged?.Invoke(); };
             rName.Controls.Add(cbName);
 
@@ -130,6 +139,24 @@ namespace HalconCombineCsharp.UI.Controls
             host.Controls.Add(rName); host.Controls.Add(rOp);
             AddMinMaxRows(host, "最小值", "最大值", f.Min, f.Max, -1000000m, 1000000m, 2,
                 (a, b) => { f.Min = a; f.Max = b; onChanged?.Invoke(); });
+
+            // 第二特征（可选）
+            var rF2 = Row("特征2(可无)");
+            var opts = new[] { "(无)", "area", "circularity", "roundness", "rectangularity", "row", "column", "row1", "column1" };
+            var cbF2 = Cmb(opts, string.IsNullOrEmpty(f.Feature2Name) ? "(无)" : f.Feature2Name);
+            cbF2.SelectedIndexChanged += (s, e) =>
+            {
+                string v = cbF2.SelectedItem.ToString();
+                f.Feature2Name = v == "(无)" ? "" : v;
+                onChanged?.Invoke();
+            };
+            rF2.Controls.Add(cbF2);
+            host.Controls.Add(rF2);
+            AddMinMaxRows(host, "特征2下限", "特征2上限", f.Feature2Min, f.Feature2Max, -1000000m, 1000000m, 2,
+                (a, b) => { f.Feature2Min = a; f.Feature2Max = b; onChanged?.Invoke(); });
+
+            AddTextRow(host, "输入区域 key", f.InputRegion, v => { f.InputRegion = v; onChanged?.Invoke(); });
+            AddTextRow(host, "输出区域 key", f.OutputRegion, v => { f.OutputRegion = v; onChanged?.Invoke(); });
         }
 
         // ---------------- 形态学 Radius ----------------
@@ -271,6 +298,61 @@ namespace HalconCombineCsharp.UI.Controls
             nud.ValueChanged += (s, e) => set((double)nud.Value);
             row.Controls.Add(nud);
             host.Controls.Add(row);
+        }
+
+        // ---------------- 可配置端口节点 ----------------
+        private static void AddTextRow(FlowLayoutPanel host, string name, string val, Action<string> set)
+        {
+            var row = Row(name);
+            var tb = new TextBox { Left = 116, Top = 5, Width = 240, Text = val ?? "" };
+            tb.TextChanged += (s, e) => set(tb.Text);
+            row.Controls.Add(tb);
+            host.Controls.Add(row);
+        }
+
+        private static void BuildConnection(FlowLayoutPanel host, ConnectionParam c, Action onChanged)
+        {
+            AddTextRow(host, "输入区域 key", c.InputRegion, v => { c.InputRegion = v; onChanged?.Invoke(); });
+            AddTextRow(host, "输出区域 key", c.OutputRegion, v => { c.OutputRegion = v; onChanged?.Invoke(); });
+        }
+
+        private static void BuildReduceDomain(FlowLayoutPanel host, ReduceDomainParam rd, Action onChanged)
+        {
+            AddTextRow(host, "输入图像 key", rd.InputImage, v => { rd.InputImage = v; onChanged?.Invoke(); });
+            AddTextRow(host, "输入区域 key", rd.InputRegion, v => { rd.InputRegion = v; onChanged?.Invoke(); });
+            AddTextRow(host, "输出图像 key", rd.OutputImage, v => { rd.OutputImage = v; onChanged?.Invoke(); });
+        }
+
+        private static void BuildDerivateGauss(FlowLayoutPanel host, DerivateGaussParam dg, Action onChanged)
+        {
+            AddTextRow(host, "输入图像 key", dg.InputImage, v => { dg.InputImage = v; onChanged?.Invoke(); });
+            AddTextRow(host, "输出图像 key", dg.OutputImage, v => { dg.OutputImage = v; onChanged?.Invoke(); });
+            AddSimpleDoubleRow(host, "Sigma", 0.1, 50, dg.Sigma, 1, v => { dg.Sigma = v; onChanged?.Invoke(); });
+            var r = Row("Component");
+            var cb = Cmb(new[] { "gradient", "none", "x", "y", "laplace" }, dg.Component);
+            cb.SelectedIndexChanged += (s, e) => { dg.Component = cb.SelectedItem.ToString(); onChanged?.Invoke(); };
+            r.Controls.Add(cb); host.Controls.Add(r);
+        }
+
+        private static void BuildFillUp(FlowLayoutPanel host, FillUpParam fu, Action onChanged)
+        {
+            AddTextRow(host, "输入区域 key", fu.InputRegion, v => { fu.InputRegion = v; onChanged?.Invoke(); });
+            AddTextRow(host, "输出区域 key", fu.OutputRegion, v => { fu.OutputRegion = v; onChanged?.Invoke(); });
+        }
+
+        private static void BuildDifference(FlowLayoutPanel host, DifferenceParam df, Action onChanged)
+        {
+            AddTextRow(host, "输入区域1 key", df.InputRegion1, v => { df.InputRegion1 = v; onChanged?.Invoke(); });
+            AddTextRow(host, "输入区域2 key", df.InputRegion2, v => { df.InputRegion2 = v; onChanged?.Invoke(); });
+            AddTextRow(host, "输出区域 key", df.OutputRegion, v => { df.OutputRegion = v; onChanged?.Invoke(); });
+        }
+
+        private static void BuildRegionCountJudge(FlowLayoutPanel host, RegionCountJudgeParam rj, Action onChanged)
+        {
+            AddTextRow(host, "输入区域 key", rj.InputRegion, v => { rj.InputRegion = v; onChanged?.Invoke(); });
+            AddTextRow(host, "测量名", rj.Name, v => { rj.Name = v; onChanged?.Invoke(); });
+            AddSimpleDoubleRow(host, "下限", 0, 100000, rj.Lower, 0, v => { rj.Lower = v; onChanged?.Invoke(); });
+            AddSimpleDoubleRow(host, "上限", 0, 100000, rj.Upper, 0, v => { rj.Upper = v; onChanged?.Invoke(); });
         }
 
         // ---------------- 兜底：反射式（未知参数类型） ----------------

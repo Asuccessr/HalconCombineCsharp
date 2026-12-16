@@ -128,6 +128,30 @@ namespace HalconCombineCsharp.Core
             return true;
         }
 
+        /// <summary>按顺序把引擎当前链路(Engine.Chain)的参数写回当前配方对应节点并保存/应用。</summary>
+        public int SaveChainParams()
+        {
+            if (Current == null) return 0;
+            var sorted = Current.Steps.OrderBy(s => s.Order).ToList();
+            var chain = Engine.Chain;
+            int n = Math.Min(sorted.Count, chain.Count);
+            for (int i = 0; i < n; i++)
+            {
+                try
+                {
+                    var json = chain[i].SaveParam() ?? "{}";
+                    using (var doc = JsonDocument.Parse(string.IsNullOrWhiteSpace(json) ? "{}" : json))
+                        sorted[i].Param = doc.RootElement.Clone();
+                }
+                catch { }
+            }
+            Recipes.Save(Current);
+            if (Inspection.IsRunning) Inspection.Stop();
+            Inspection.UseRecipe(Current, Calib);
+            RecipeChanged?.Invoke();
+            return n;
+        }
+
         public void Shutdown()
         {
             try { Inspection.Stop(); } catch { }

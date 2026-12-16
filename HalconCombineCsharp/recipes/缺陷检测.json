@@ -1,0 +1,24 @@
+{
+  "RecipeName": "缺陷检测",
+  "Version": "1.0",
+  "StationDesc": "圆件缺陷检测（原子节点链路）",
+  "Camera": { "Sn": "", "Exposure": 5000, "Gain": 12, "TriggerMode": "hard" },
+  "Calib": { "File": "", "Type": "9point" },
+  "Steps": [
+    { "NodeId": "Gray", "Order": 1, "Enabled": true, "Param": {} },
+    { "NodeId": "Binarize", "Order": 2, "Enabled": true, "Param": { "MinGray": 100, "MaxGray": 255, "InputImage": "gray", "OutputRegion": "r1" } },
+    { "NodeId": "Connection", "Order": 3, "Enabled": true, "Param": { "InputRegion": "r1", "OutputRegion": "r2" } },
+    { "NodeId": "SelectShape", "Order": 4, "Enabled": true, "Param": { "FeatureName": "area", "Operation": "and", "Min": 150, "Max": 99999, "Feature2Name": "circularity", "Feature2Min": 0, "Feature2Max": 0.8, "InputRegion": "r2", "OutputRegion": "r3" } },
+    { "NodeId": "ReduceDomain", "Order": 5, "Enabled": true, "Param": { "InputImage": "gray", "InputRegion": "r3", "OutputImage": "img1" } },
+    { "NodeId": "DerivateGauss", "Order": 6, "Enabled": true, "Param": { "InputImage": "img1", "OutputImage": "img2", "Sigma": 1, "Component": "gradient" } },
+    { "NodeId": "Binarize", "Order": 7, "Enabled": true, "Param": { "MinGray": 10, "MaxGray": 100, "InputImage": "img2", "OutputRegion": "r4" } },
+    { "NodeId": "Connection", "Order": 8, "Enabled": true, "Param": { "InputRegion": "r4", "OutputRegion": "r5" } },
+    { "NodeId": "SelectShape", "Order": 9, "Enabled": true, "Param": { "FeatureName": "area", "Operation": "and", "Min": 4000, "Max": 99999, "InputRegion": "r5", "OutputRegion": "r6" } },
+    { "NodeId": "FillUp", "Order": 10, "Enabled": true, "Param": { "InputRegion": "r6", "OutputRegion": "r7" } },
+    { "NodeId": "Difference", "Order": 11, "Enabled": true, "Param": { "InputRegion1": "r7", "InputRegion2": "r6", "OutputRegion": "r8" } },
+    { "NodeId": "Connection", "Order": 12, "Enabled": true, "Param": { "InputRegion": "r8", "OutputRegion": "r9" } },
+    { "NodeId": "SelectShape", "Order": 13, "Enabled": true, "Param": { "FeatureName": "area", "Operation": "and", "Min": 150, "Max": 1000, "InputRegion": "r9", "OutputRegion": "defectRegions" } },
+    { "NodeId": "RegionCountJudge", "Order": 14, "Enabled": true, "Param": { "InputRegion": "defectRegions", "Name": "缺陷数", "Lower": 0, "Upper": 0 } }
+  ],
+  "Output": { "Protocol": "NONE", "PlcOk": "", "PlcNg": "" }
+}

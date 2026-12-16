@@ -18,8 +18,9 @@ namespace HalconCombineCsharp.Algorithm.Steps
 
         public override void Execute(VisionContext ctx)
         {
-            var gray = ctx.Get("gray") ?? ctx.Image
-                ?? throw new InvalidOperationException("二值化缺少灰度输入");
+            var inKey = string.IsNullOrEmpty(P.InputImage) ? "gray" : P.InputImage;
+            var gray = ctx.Get(inKey) ?? ctx.Image
+                ?? throw new InvalidOperationException("二值化缺少输入图像：" + inKey);
 
             // 与现有逻辑一致：灰度夹紧到 0~255，min 不大于 max
             double min = P.MinGray < 0 ? 0 : (P.MinGray > 255 ? 255 : P.MinGray);
@@ -27,7 +28,8 @@ namespace HalconCombineCsharp.Algorithm.Steps
             if (min > max) min = max;
 
             HOperatorSet.Threshold(gray, out HObject region, min, max);
-            ctx.Set("thRegions", region);
+            var outKey = string.IsNullOrEmpty(P.OutputRegion) ? "thRegions" : P.OutputRegion;
+            ctx.Set(outKey, region);
         }
 
         public override string SaveParam() => JsonSerializer.Serialize(P);

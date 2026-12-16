@@ -81,10 +81,20 @@ namespace HalconCombineCsharp.UI.Pages
             {
                 string hudTop = $"配方 {(_app.Current?.RecipeName ?? "-")}  #{_app.Stats.Total}";
                 string hudBottom = $"耗时 {f.CostMs} ms";
-                _source.ShowImage(f.Display, hudTop, hudBottom);
-                _result.ShowImage(f.Display, hudTop, hudBottom);
+                if (f.Overlay != null)
+                {
+                    _source.ShowImageWithOverlay(f.Display, f.Overlay, "red", hudTop, hudBottom);
+                    _result.ShowImageWithOverlay(f.Display, f.Overlay, "red", hudTop, hudBottom);
+                    f.Overlay.Dispose();
+                }
+                else
+                {
+                    _source.ShowImage(f.Display, hudTop, hudBottom);
+                    _result.ShowImage(f.Display, hudTop, hudBottom);
+                }
                 f.Display.Dispose();
             }
+            else f.Overlay?.Dispose();
 
             RefreshStats();
 

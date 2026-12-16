@@ -122,6 +122,8 @@ namespace HalconCombineCsharp.Algorithm
             {
                 case "BlobAnalyze":
                     return ctx.Results.TryGetValue("BlobAnalyze", out var b) ? $"数量={b.Count}" : "";
+                case "RegionCountJudge":
+                    return ctx.Results.TryGetValue("RegionCountJudge", out var rj) ? $"数量={rj.Count}" : "";
                 case "ShapeMatch":
                     return ctx.Results.TryGetValue("ShapeMatch", out var s) ? $"分数={s.MatchScore:F3} 数量={s.Count}" : "";
                 case "Measure":

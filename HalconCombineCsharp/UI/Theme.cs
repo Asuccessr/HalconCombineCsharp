@@ -125,6 +125,10 @@ namespace HalconCombineCsharp.UI
                 {
                     r.BackColor = Panel; r.ForeColor = SubText; r.BorderStyle = BorderStyle.None;
                 }
+                else if (c is ListView lv)
+                {
+                    lv.BackColor = Panel; lv.ForeColor = Text; lv.BorderStyle = BorderStyle.None;
+                }
                 else if (c is ListBox l)
                 {
                     l.BackColor = Panel; l.ForeColor = Text; l.BorderStyle = BorderStyle.None;

@@ -17,6 +17,7 @@ namespace HalconCombineCsharp.Core
     {
         public bool Ok;
         public HObject Display;              // UI 负责 Dispose
+        public HObject Overlay;              // 可选叠加区域（如缺陷区域），UI 负责 Dispose
         public long CostMs;
         public int Count;                    // 目标数量
         public double? MeasureValue;         // 首个测量值（若有）
@@ -113,12 +114,14 @@ namespace HalconCombineCsharp.Core
 
                 // 克隆一份给 UI 显示（本帧 ctx 随后会释放）
                 HObject display = ctx.Image.CopyObj(1, -1);
+                HObject overlay = null;
+                try { var dr = ctx.Get("defectRegions"); if (dr != null) overlay = dr.CopyObj(1, -1); } catch { }
 
                 _stats.Add(ok);
                 bool poseValid = ctx.Pose != null && ctx.Pose.Valid;
                 var frame = new InspectionFrame
                 {
-                    Ok = ok, Display = display, CostMs = agg.CostMs,
+                    Ok = ok, Display = display, Overlay = overlay, CostMs = agg.CostMs,
                     Count = count, MeasureValue = value,
                     Error = agg.ErrorMsg, Trace = ctx.Trace,
                     PoseValid = poseValid,
@@ -179,7 +182,7 @@ namespace HalconCombineCsharp.Core
                     var frame = StepOnce();
                     var handler = FrameReady;
                     if (handler != null) handler(frame);
-                    else frame.Display?.Dispose();   // 无订阅者时自行释放，防泄漏
+                    else { frame.Display?.Dispose(); frame.Overlay?.Dispose(); }   // 无订阅者时自行释放，防泄漏
 
                     try { Task.Delay(intervalMs, token).Wait(token); }
                     catch { break; }

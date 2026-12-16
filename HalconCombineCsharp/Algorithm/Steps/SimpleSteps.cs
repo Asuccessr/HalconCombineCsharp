@@ -43,6 +43,13 @@ namespace HalconCombineCsharp.Algorithm.Steps
         public override void LoadParam(string json) { }
     }
 
+    /// <summary>连通域分割参数（可配置输入/输出 key）。</summary>
+    public class ConnectionParam
+    {
+        public string InputRegion { get; set; } = "thRegions";
+        public string OutputRegion { get; set; } = "connections";
+    }
+
     /// <summary>连通域分割节点：替代原 BtnConnection_Click（Connection）。</summary>
     public sealed class StepConnection : StepBase
     {
@@ -50,16 +57,25 @@ namespace HalconCombineCsharp.Algorithm.Steps
         public override string DisplayName => "区域分割";
         public override string Category => "预处理";
 
+        public ConnectionParam P { get; set; } = new ConnectionParam();
+
         public override void Execute(VisionContext ctx)
         {
-            var region = ctx.Get("thRegions")
-                ?? throw new InvalidOperationException("区域分割缺少二值区域 thRegions");
+            var inKey = string.IsNullOrEmpty(P.InputRegion) ? "thRegions" : P.InputRegion;
+            var region = ctx.Get(inKey)
+                ?? throw new InvalidOperationException("区域分割缺少输入区域：" + inKey);
             HOperatorSet.Connection(region, out HObject conn);
-            ctx.Set("connections", conn);
+            var outKey = string.IsNullOrEmpty(P.OutputRegion) ? "connections" : P.OutputRegion;
+            ctx.Set(outKey, conn);
         }
 
-        public override string SaveParam() => "{}";
-        public override void LoadParam(string json) { }
+        public override string SaveParam() => JsonSerializer.Serialize(P);
+        public override void LoadParam(string json)
+        {
+            if (!string.IsNullOrWhiteSpace(json))
+                P = JsonSerializer.Deserialize<ConnectionParam>(json) ?? new ConnectionParam();
+        }
+        public override void Reset() => P = new ConnectionParam();
     }
 
     /// <summary>特征筛选节点：替代原 BtnSelect_Click（SelectShape），复用 attrs.Feature 参数类。</summary>
@@ -74,15 +90,33 @@ namespace HalconCombineCsharp.Algorithm.Steps
 
         public override void Execute(VisionContext ctx)
         {
-            var region = ctx.Get("connections")
-                ?? throw new InvalidOperationException("特征筛选缺少连通域 connections");
+            var inKey = string.IsNullOrEmpty(P.InputRegion) ? "connections" : P.InputRegion;
+            var region = ctx.Get(inKey)
+                ?? throw new InvalidOperationException("特征筛选缺少输入区域：" + inKey);
+
             // 与现有逻辑一致：min 不大于 max，负数归零
             double min = P.Min < 0 ? 0 : P.Min;
             double max = P.Max < 0 ? 0 : P.Max;
             if (min > max) min = max;
 
-            HOperatorSet.SelectShape(region, out HObject sel, P.FeatureName, P.Operation, min, max);
-            ctx.Set("selectedRegions", sel);
+            HObject sel;
+            if (!string.IsNullOrEmpty(P.Feature2Name))
+            {
+                // 双特征（如 area + circularity）
+                double min2 = P.Feature2Min, max2 = P.Feature2Max;
+                if (min2 > max2) min2 = max2;
+                HOperatorSet.SelectShape(region, out sel,
+                    new HTuple(new[] { P.FeatureName, P.Feature2Name }), P.Operation,
+                    new HTuple(new double[] { min, min2 }),
+                    new HTuple(new double[] { max, max2 }));
+            }
+            else
+            {
+                HOperatorSet.SelectShape(region, out sel, P.FeatureName, P.Operation, min, max);
+            }
+
+            var outKey = string.IsNullOrEmpty(P.OutputRegion) ? "selectedRegions" : P.OutputRegion;
+            ctx.Set(outKey, sel);
         }
 
         public override string SaveParam() => JsonSerializer.Serialize(P);

@@ -13,30 +13,16 @@ namespace HalconCombineCsharp.UI.Pages
         private void InitializeComponent()
         {
             this.layoutDebug = new System.Windows.Forms.TableLayoutPanel();
-            this.flowLeft = new System.Windows.Forms.FlowLayoutPanel();
-            this.grpImageBasic = new System.Windows.Forms.GroupBox();
+            this.panelLeft = new System.Windows.Forms.TableLayoutPanel();
+            this.lblChainTitle = new System.Windows.Forms.Label();
+            this.lstChain = new System.Windows.Forms.ListView();
+            this.grpTools = new System.Windows.Forms.GroupBox();
             this.btnGrab = new System.Windows.Forms.Button();
-            this.btnBinarize = new System.Windows.Forms.Button();
-            this.btnGray = new System.Windows.Forms.Button();
-            this.btnConn = new System.Windows.Forms.Button();
-            this.btnSelect = new System.Windows.Forms.Button();
-            this.btnMorph = new System.Windows.Forms.Button();
-            this.btnAlign = new System.Windows.Forms.Button();
-            this.btnCrop = new System.Windows.Forms.Button();
-            this.grpBlob = new System.Windows.Forms.GroupBox();
-            this.btnBlobParam = new System.Windows.Forms.Button();
-            this.btnBlobRun = new System.Windows.Forms.Button();
             this.btnTrain = new System.Windows.Forms.Button();
             this.btnLoadModel = new System.Windows.Forms.Button();
-            this.btnMatch = new System.Windows.Forms.Button();
             this.btnDrawCaliper = new System.Windows.Forms.Button();
-            this.btnMeasure = new System.Windows.Forms.Button();
-            this.grpAux = new System.Windows.Forms.GroupBox();
-            this.btnClear = new System.Windows.Forms.Button();
             this.btnWriteRecipe = new System.Windows.Forms.Button();
-            this.panelChain = new System.Windows.Forms.TableLayoutPanel();
-            this.lblChainTitle = new System.Windows.Forms.Label();
-            this.lstChain = new System.Windows.Forms.ListBox();
+            this.btnClear = new System.Windows.Forms.Button();
             this.panelRight = new System.Windows.Forms.TableLayoutPanel();
             this.grpCamera = new System.Windows.Forms.GroupBox();
             this.lblExposure = new System.Windows.Forms.Label();
@@ -56,11 +42,8 @@ namespace HalconCombineCsharp.UI.Pages
             this.btnDebugRun = new System.Windows.Forms.Button();
             this.txtLog = new System.Windows.Forms.TextBox();
             this.layoutDebug.SuspendLayout();
-            this.flowLeft.SuspendLayout();
-            this.grpImageBasic.SuspendLayout();
-            this.grpBlob.SuspendLayout();
-            this.grpAux.SuspendLayout();
-            this.panelChain.SuspendLayout();
+            this.panelLeft.SuspendLayout();
+            this.grpTools.SuspendLayout();
             this.panelRight.SuspendLayout();
             this.grpCamera.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.trkExposure)).BeginInit();
@@ -68,103 +51,61 @@ namespace HalconCombineCsharp.UI.Pages
             this.flowStatus.SuspendLayout();
             this.SuspendLayout();
             //
-            // layoutDebug（左工具箱 / 中配方链路 / 右参数）
+            // layoutDebug（左：当前配方链路 + 工具 / 右：节点参数与运行）
             //
-            this.layoutDebug.ColumnCount = 3;
-            this.layoutDebug.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 26F));
-            this.layoutDebug.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30F));
-            this.layoutDebug.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 44F));
-            this.layoutDebug.Controls.Add(this.flowLeft, 0, 0);
-            this.layoutDebug.Controls.Add(this.panelChain, 1, 0);
-            this.layoutDebug.Controls.Add(this.panelRight, 2, 0);
+            this.layoutDebug.ColumnCount = 2;
+            this.layoutDebug.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 32F));
+            this.layoutDebug.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 68F));
+            this.layoutDebug.Controls.Add(this.panelLeft, 0, 0);
+            this.layoutDebug.Controls.Add(this.panelRight, 1, 0);
             this.layoutDebug.Dock = System.Windows.Forms.DockStyle.Fill;
             this.layoutDebug.Name = "layoutDebug";
             this.layoutDebug.RowCount = 1;
             this.layoutDebug.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             //
-            // flowLeft
+            // panelLeft
             //
-            this.flowLeft.AutoScroll = true;
-            this.flowLeft.Controls.Add(this.grpImageBasic);
-            this.flowLeft.Controls.Add(this.grpBlob);
-            this.flowLeft.Controls.Add(this.grpAux);
-            this.flowLeft.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.flowLeft.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this.flowLeft.Name = "flowLeft";
-            this.flowLeft.WrapContents = false;
-            //
-            // grpImageBasic
-            //
-            this.grpImageBasic.Controls.Add(this.btnGrab);
-            this.grpImageBasic.Controls.Add(this.btnBinarize);
-            this.grpImageBasic.Controls.Add(this.btnGray);
-            this.grpImageBasic.Controls.Add(this.btnConn);
-            this.grpImageBasic.Controls.Add(this.btnSelect);
-            this.grpImageBasic.Controls.Add(this.btnMorph);
-            this.grpImageBasic.Controls.Add(this.btnAlign);
-            this.grpImageBasic.Controls.Add(this.btnCrop);
-            this.grpImageBasic.Name = "grpImageBasic";
-            this.grpImageBasic.Size = new System.Drawing.Size(340, 136);
-            this.grpImageBasic.Text = "图像基础";
-            this.btnGrab.Location = new System.Drawing.Point(12, 26); this.btnGrab.Size = new System.Drawing.Size(150, 30); this.btnGrab.Name = "btnGrab"; this.btnGrab.Text = "采集图像";
-            this.btnBinarize.Location = new System.Drawing.Point(172, 26); this.btnBinarize.Size = new System.Drawing.Size(150, 30); this.btnBinarize.Name = "btnBinarize"; this.btnBinarize.Text = "二值化";
-            this.btnGray.Location = new System.Drawing.Point(12, 60); this.btnGray.Size = new System.Drawing.Size(150, 30); this.btnGray.Name = "btnGray"; this.btnGray.Text = "灰度化";
-            this.btnConn.Location = new System.Drawing.Point(172, 60); this.btnConn.Size = new System.Drawing.Size(150, 30); this.btnConn.Name = "btnConn"; this.btnConn.Text = "区域分割";
-            this.btnSelect.Location = new System.Drawing.Point(12, 94); this.btnSelect.Size = new System.Drawing.Size(150, 30); this.btnSelect.Name = "btnSelect"; this.btnSelect.Text = "特征筛选";
-            this.btnMorph.Location = new System.Drawing.Point(172, 94); this.btnMorph.Size = new System.Drawing.Size(150, 30); this.btnMorph.Name = "btnMorph"; this.btnMorph.Text = "形态学处理";
-            this.btnAlign.Location = new System.Drawing.Point(12, 128); this.btnAlign.Size = new System.Drawing.Size(150, 30); this.btnAlign.Name = "btnAlign"; this.btnAlign.Text = "反射变换";
-            this.btnCrop.Location = new System.Drawing.Point(172, 128); this.btnCrop.Size = new System.Drawing.Size(150, 30); this.btnCrop.Name = "btnCrop"; this.btnCrop.Text = "提取目标区域";
-            //
-            // grpBlob
-            //
-            this.grpBlob.Controls.Add(this.btnBlobParam);
-            this.grpBlob.Controls.Add(this.btnBlobRun);
-            this.grpBlob.Controls.Add(this.btnTrain);
-            this.grpBlob.Controls.Add(this.btnLoadModel);
-            this.grpBlob.Controls.Add(this.btnMatch);
-            this.grpBlob.Controls.Add(this.btnDrawCaliper);
-            this.grpBlob.Controls.Add(this.btnMeasure);
-            this.grpBlob.Name = "grpBlob";
-            this.grpBlob.Size = new System.Drawing.Size(340, 172);
-            this.grpBlob.Text = "Blob / 模板 / 测量";
-            this.btnBlobParam.Location = new System.Drawing.Point(12, 26); this.btnBlobParam.Size = new System.Drawing.Size(150, 30); this.btnBlobParam.Name = "btnBlobParam"; this.btnBlobParam.Text = "Blob 参数";
-            this.btnBlobRun.Location = new System.Drawing.Point(172, 26); this.btnBlobRun.Size = new System.Drawing.Size(150, 30); this.btnBlobRun.Name = "btnBlobRun"; this.btnBlobRun.Text = "执行 Blob 检测";
-            this.btnTrain.Location = new System.Drawing.Point(12, 60); this.btnTrain.Size = new System.Drawing.Size(150, 30); this.btnTrain.Name = "btnTrain"; this.btnTrain.Text = "训练模板";
-            this.btnLoadModel.Location = new System.Drawing.Point(172, 60); this.btnLoadModel.Size = new System.Drawing.Size(150, 30); this.btnLoadModel.Name = "btnLoadModel"; this.btnLoadModel.Text = "加载模板";
-            this.btnMatch.Location = new System.Drawing.Point(12, 94); this.btnMatch.Size = new System.Drawing.Size(150, 30); this.btnMatch.Name = "btnMatch"; this.btnMatch.Text = "执行匹配";
-            this.btnDrawCaliper.Location = new System.Drawing.Point(172, 94); this.btnDrawCaliper.Size = new System.Drawing.Size(150, 30); this.btnDrawCaliper.Name = "btnDrawCaliper"; this.btnDrawCaliper.Text = "绘制卡尺 ROI";
-            this.btnMeasure.Location = new System.Drawing.Point(12, 128); this.btnMeasure.Size = new System.Drawing.Size(150, 30); this.btnMeasure.Name = "btnMeasure"; this.btnMeasure.Text = "执行测量";
-            //
-            // grpAux
-            //
-            this.grpAux.Controls.Add(this.btnClear);
-            this.grpAux.Controls.Add(this.btnWriteRecipe);
-            this.grpAux.Name = "grpAux";
-            this.grpAux.Size = new System.Drawing.Size(340, 76);
-            this.grpAux.Text = "辅助工具";
-            this.btnClear.Location = new System.Drawing.Point(12, 26); this.btnClear.Size = new System.Drawing.Size(150, 30); this.btnClear.Name = "btnClear"; this.btnClear.Text = "清空绘制";
-            this.btnWriteRecipe.Location = new System.Drawing.Point(172, 26); this.btnWriteRecipe.Size = new System.Drawing.Size(150, 30); this.btnWriteRecipe.Name = "btnWriteRecipe"; this.btnWriteRecipe.Text = "写入当前配方";
-            //
-            // panelChain（当前配方链路）
-            //
-            this.panelChain.ColumnCount = 1;
-            this.panelChain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.panelChain.Controls.Add(this.lblChainTitle, 0, 0);
-            this.panelChain.Controls.Add(this.lstChain, 0, 1);
-            this.panelChain.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelChain.Name = "panelChain";
-            this.panelChain.RowCount = 2;
-            this.panelChain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 28F));
-            this.panelChain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.panelLeft.ColumnCount = 1;
+            this.panelLeft.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.panelLeft.Controls.Add(this.lblChainTitle, 0, 0);
+            this.panelLeft.Controls.Add(this.lstChain, 0, 1);
+            this.panelLeft.Controls.Add(this.grpTools, 0, 2);
+            this.panelLeft.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelLeft.Name = "panelLeft";
+            this.panelLeft.RowCount = 3;
+            this.panelLeft.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 28F));
+            this.panelLeft.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.panelLeft.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 160F));
             this.lblChainTitle.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblChainTitle.Name = "lblChainTitle";
             this.lblChainTitle.Text = "当前配方链路（选中节点调试）";
             this.lblChainTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lstChain.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.lstChain.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lstChain.IntegralHeight = false;
-            this.lstChain.ItemHeight = 26;
             this.lstChain.Name = "lstChain";
+            this.lstChain.View = System.Windows.Forms.View.Details;
+            this.lstChain.FullRowSelect = true;
+            this.lstChain.GridLines = false;
+            this.lstChain.HideSelection = false;
+            this.lstChain.MultiSelect = false;
+            //
+            // grpTools（准备工具）
+            //
+            this.grpTools.Controls.Add(this.btnGrab);
+            this.grpTools.Controls.Add(this.btnTrain);
+            this.grpTools.Controls.Add(this.btnLoadModel);
+            this.grpTools.Controls.Add(this.btnDrawCaliper);
+            this.grpTools.Controls.Add(this.btnWriteRecipe);
+            this.grpTools.Controls.Add(this.btnClear);
+            this.grpTools.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.grpTools.Name = "grpTools";
+            this.grpTools.Text = "工具 / 准备";
+            this.btnGrab.Location = new System.Drawing.Point(12, 26); this.btnGrab.Size = new System.Drawing.Size(150, 30); this.btnGrab.Name = "btnGrab"; this.btnGrab.Text = "采集图像";
+            this.btnTrain.Location = new System.Drawing.Point(172, 26); this.btnTrain.Size = new System.Drawing.Size(150, 30); this.btnTrain.Name = "btnTrain"; this.btnTrain.Text = "训练模板";
+            this.btnLoadModel.Location = new System.Drawing.Point(12, 64); this.btnLoadModel.Size = new System.Drawing.Size(150, 30); this.btnLoadModel.Name = "btnLoadModel"; this.btnLoadModel.Text = "加载模板";
+            this.btnDrawCaliper.Location = new System.Drawing.Point(172, 64); this.btnDrawCaliper.Size = new System.Drawing.Size(150, 30); this.btnDrawCaliper.Name = "btnDrawCaliper"; this.btnDrawCaliper.Text = "绘制卡尺 ROI";
+            this.btnWriteRecipe.Location = new System.Drawing.Point(12, 102); this.btnWriteRecipe.Size = new System.Drawing.Size(150, 30); this.btnWriteRecipe.Name = "btnWriteRecipe"; this.btnWriteRecipe.Text = "写入当前配方";
+            this.btnClear.Location = new System.Drawing.Point(172, 102); this.btnClear.Size = new System.Drawing.Size(150, 30); this.btnClear.Name = "btnClear"; this.btnClear.Text = "清空绘制";
             //
             // panelRight
             //
@@ -210,7 +151,7 @@ namespace HalconCombineCsharp.UI.Pages
             //
             this.lblParamHeader.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblParamHeader.Name = "lblParamHeader";
-            this.lblParamHeader.Text = "当前节点参数（随左侧算子切换）";
+            this.lblParamHeader.Text = "节点参数";
             this.lblParamHeader.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             //
             // paramHost
@@ -248,11 +189,8 @@ namespace HalconCombineCsharp.UI.Pages
             this.Name = "PageDebug";
             this.Size = new System.Drawing.Size(1080, 400);
             this.layoutDebug.ResumeLayout(false);
-            this.flowLeft.ResumeLayout(false);
-            this.grpImageBasic.ResumeLayout(false);
-            this.grpBlob.ResumeLayout(false);
-            this.grpAux.ResumeLayout(false);
-            this.panelChain.ResumeLayout(false);
+            this.panelLeft.ResumeLayout(false);
+            this.grpTools.ResumeLayout(false);
             this.panelRight.ResumeLayout(false);
             this.grpCamera.ResumeLayout(false);
             this.grpCamera.PerformLayout();
@@ -264,30 +202,16 @@ namespace HalconCombineCsharp.UI.Pages
         }
 
         private System.Windows.Forms.TableLayoutPanel layoutDebug;
-        private System.Windows.Forms.FlowLayoutPanel flowLeft;
-        private System.Windows.Forms.GroupBox grpImageBasic;
+        private System.Windows.Forms.TableLayoutPanel panelLeft;
+        private System.Windows.Forms.Label lblChainTitle;
+        private System.Windows.Forms.ListView lstChain;
+        private System.Windows.Forms.GroupBox grpTools;
         private System.Windows.Forms.Button btnGrab;
-        private System.Windows.Forms.Button btnBinarize;
-        private System.Windows.Forms.Button btnGray;
-        private System.Windows.Forms.Button btnConn;
-        private System.Windows.Forms.Button btnSelect;
-        private System.Windows.Forms.Button btnMorph;
-        private System.Windows.Forms.Button btnAlign;
-        private System.Windows.Forms.Button btnCrop;
-        private System.Windows.Forms.GroupBox grpBlob;
-        private System.Windows.Forms.Button btnBlobParam;
-        private System.Windows.Forms.Button btnBlobRun;
         private System.Windows.Forms.Button btnTrain;
         private System.Windows.Forms.Button btnLoadModel;
-        private System.Windows.Forms.Button btnMatch;
         private System.Windows.Forms.Button btnDrawCaliper;
-        private System.Windows.Forms.Button btnMeasure;
-        private System.Windows.Forms.GroupBox grpAux;
-        private System.Windows.Forms.Button btnClear;
         private System.Windows.Forms.Button btnWriteRecipe;
-        private System.Windows.Forms.TableLayoutPanel panelChain;
-        private System.Windows.Forms.Label lblChainTitle;
-        private System.Windows.Forms.ListBox lstChain;
+        private System.Windows.Forms.Button btnClear;
         private System.Windows.Forms.TableLayoutPanel panelRight;
         private System.Windows.Forms.GroupBox grpCamera;
         private System.Windows.Forms.Label lblExposure;

@@ -42,6 +42,32 @@ namespace HalconCombineCsharp.UI.Controls
             }
         }
 
+        /// <summary>显示主图 + 叠加区域（如缺陷区域红色）+ 叠加信息层 + 中心十字。</summary>
+        public void ShowImageWithOverlay(HObject img, HObject overlay, string color, string topLeft, string bottomRight)
+        {
+            lock (_lock)
+            {
+                Window.ClearWindow();
+                if (img != null) { Window.DispObj(img); _ctrl.SetFullImagePart(); }
+                if (overlay != null) { Window.SetColor(color ?? "red"); Window.DispObj(overlay); }
+                try
+                {
+                    if (img != null)
+                    {
+                        HOperatorSet.GetImageSize(img, out HTuple w, out HTuple h);
+                        double W = w.D, H = h.D;
+                        Window.SetColor("white");
+                        HOperatorSet.DispCross(Window, H * 0.5, W * 0.5, Math.Min(W, H) * 0.06, 0);
+                        if (!string.IsNullOrEmpty(topLeft))
+                            HOperatorSet.DispText(Window, topLeft, "image", 14, 14, "white", "box", "false");
+                        if (!string.IsNullOrEmpty(bottomRight))
+                            HOperatorSet.DispText(Window, bottomRight, "image", H * 0.92, W * 0.45, "white", "box", "false");
+                    }
+                }
+                catch { }
+            }
+        }
+
         public void Clear()
         {
             lock (_lock) Window.ClearWindow();
